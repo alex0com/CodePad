@@ -1,0 +1,9 @@
+// Signing and bundle identifiers.
+//
+// To run CodePad on your own device, copy Local.xcconfig.example to Local.xcconfig (it is
+// gitignored) and set your Apple Developer team ID and a bundle ID prefix you own.
+
+CODEPAD_BUNDLE_ID_PREFIX = com.example
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

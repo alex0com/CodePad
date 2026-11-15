@@ -1,0 +1,7 @@
+// Copy this file to Local.xcconfig and fill in your values. Local.xcconfig is not committed.
+
+// Your team ID (Xcode ▸ Settings ▸ Accounts, or developer.apple.com ▸ Membership).
+DEVELOPMENT_TEAM = ABCDE12345
+
+// A reverse-DNS prefix you own; with a free Personal Team it must be unique to you.
+CODEPAD_BUNDLE_ID_PREFIX = com.yourname
