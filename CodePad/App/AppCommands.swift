@@ -67,6 +67,10 @@ struct AppCommands: Commands {
         }
 
         CommandGroup(replacing: .sidebar) {
+            Button("Toggle Files Panel") { workspace?.isSidebarVisible.toggle() }
+                .keyboardShortcut("b")
+                .disabled(workspace == nil)
+            Divider()
             Button("Zoom In") { EditorSettings.shared.zoomIn() }
                 .keyboardShortcut("=")
             Button("Zoom Out") { EditorSettings.shared.zoomOut() }

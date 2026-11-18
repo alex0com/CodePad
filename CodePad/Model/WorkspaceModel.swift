@@ -10,18 +10,30 @@ final class WorkspaceModel {
     }
     let find = FindModel()
     let settings = EditorSettings.shared
+    let drafts = DraftStore.shared
+    let recentFiles = RecentFilesStore.shared
 
     // Presentation state driven by commands.
     var isImporting = false
     var isExporting = false
     var isGoToLinePresented = false
     var isSettingsPresented = false
+    /// The Files panel (unsaved drafts and recent files). Shown when a window opens.
+    var isSidebarVisible = true
     var pendingClose: EditorDocument?
     var errorMessage: String?
+    /// A temporary file being shown in the share sheet.
+    var sharedFile: SharedFile?
 
     @ObservationIgnored private var editors: [EditorDocument.ID: EditorViewController] = [:]
-    @ObservationIgnored private var untitledCounter = 0
-    @ObservationIgnored private var exportTarget: EditorDocument?
+    @ObservationIgnored private var exportRequest: ExportRequest?
+
+    private enum ExportRequest {
+        /// Save As: the document moves to the chosen location.
+        case document(EditorDocument)
+        /// Save a Copy: the bytes are written elsewhere and nothing open changes.
+        case copy(Data, name: String)
+    }
 
     var activeDocument: EditorDocument? {
         documents.first { $0.id == activeID }
@@ -36,6 +48,7 @@ final class WorkspaceModel {
 
     init() {
         #if DEBUG
+        resetStateIfRequested()
         openLaunchArgumentPaths()
         #endif
     }
@@ -46,7 +59,15 @@ final class WorkspaceModel {
     private func openLaunchArgumentPaths() {
         if let files = UserDefaults.standard.string(forKey: "DebugOpenFiles") {
             files.split(separator: ",").forEach { open(URL(fileURLWithPath: String($0))) }
+            isSidebarVisible = documents.isEmpty
         }
+    }
+
+    /// Development hook: `-DebugResetState YES` discards drafts and recent files, so UI tests start clean.
+    private func resetStateIfRequested() {
+        guard UserDefaults.standard.bool(forKey: "DebugResetState") else { return }
+        drafts.removeAll()
+        recentFiles.removeAll()
     }
     #endif
 
@@ -56,8 +77,9 @@ final class WorkspaceModel {
         if let existing = editors[document.id] { return existing }
         let controller = EditorViewController(document: document)
         controller.onTextChange = { [weak self, weak controller] in
-            guard let self, let controller, find.editor === controller else { return }
-            find.scheduleUpdate()
+            guard let self, let controller else { return }
+            if controller.document.isUntitled { drafts.scheduleSave(controller.document) }
+            if find.editor === controller { find.scheduleUpdate() }
         }
         controller.onEscape = { [weak self] in
             guard let self, find.isVisible else { return }
@@ -92,33 +114,81 @@ final class WorkspaceModel {
     // MARK: Opening
 
     func newFile() {
-        untitledCounter += 1
-        let document = EditorDocument(untitledName: "Untitled-\(untitledCounter)")
+        let document = EditorDocument(untitledName: nextUntitledName())
         documents.append(document)
         activeID = document.id
+        isSidebarVisible = false
         DispatchQueue.main.async { [weak self] in self?.activeEditor?.textView.becomeFirstResponder() }
+    }
+
+    /// The lowest "Untitled-N" not used by an open tab or a saved draft.
+    private func nextUntitledName() -> String {
+        let used = Set(documents.map(\.displayName) + drafts.drafts.map(\.name))
+        var number = 1
+        while used.contains("Untitled-\(number)") { number += 1 }
+        return "Untitled-\(number)"
     }
 
     func open(_ url: URL) {
         if let existing = documents.first(where: { $0.matches(url) }) {
             activeID = existing.id
-                return
+            return
         }
         do {
             let decoded = try TextFileIO.read(url)
-            let document = EditorDocument(url: url, decoded: decoded)
-            // Replace a pristine, empty Untitled tab like VS Code does.
-            if let active = activeDocument, active.isUntitled, !active.isDirty, active.text.isEmpty,
-               let index = documents.firstIndex(where: { $0.id == active.id }) {
-                editors[active.id] = nil
-                documents[index] = document
-            } else {
-                documents.append(document)
-            }
-            activeID = document.id
-            } catch {
+            insert(EditorDocument(url: url, decoded: decoded))
+            recentFiles.add(url)
+        } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    func openRecent(_ file: RecentFile) {
+        do {
+            open(try recentFiles.resolve(file))
+        } catch {
+            recentFiles.remove(file)
+            errorMessage = "“\(file.name)” couldn't be opened. It may have been moved or deleted."
+        }
+    }
+
+    /// Reopens an unsaved document from a previous session.
+    func openDraft(_ draft: Draft) {
+        if documents.contains(where: { $0.id == draft.id }) {
+            activeID = draft.id
+            return
+        }
+        if WorkspaceRegistry.allWorkspaces.contains(where: { $0 !== self && $0.documents.contains { $0.id == draft.id } }) {
+            errorMessage = "“\(draft.name)” is already open in another window."
+            return
+        }
+        guard let text = drafts.text(for: draft.id) else {
+            drafts.remove(draft.id)
+            errorMessage = "“\(draft.name)” couldn't be restored."
+            return
+        }
+        insert(EditorDocument(draft: draft, text: text))
+    }
+
+    /// Deletes a draft, closing its tab without asking if it's open in this window.
+    func discardDraft(_ draft: Draft) {
+        if let document = documents.first(where: { $0.id == draft.id }) {
+            close(document)
+        } else {
+            drafts.remove(draft.id)
+        }
+    }
+
+    private func insert(_ document: EditorDocument) {
+        // Replace a pristine, empty Untitled tab like VS Code does.
+        if let active = activeDocument, active.isUntitled, !active.isDirty, active.text.isEmpty,
+           let index = documents.firstIndex(where: { $0.id == active.id }) {
+            editors[active.id] = nil
+            documents[index] = document
+        } else {
+            documents.append(document)
+        }
+        activeID = document.id
     }
 
     func handleImport(_ result: Result<[URL], Error>) {
@@ -153,34 +223,149 @@ final class WorkspaceModel {
 
     func saveAs(_ document: EditorDocument? = nil) {
         guard let document = document ?? activeDocument else { return }
-        exportTarget = document
+        exportRequest = .document(document)
         isExporting = true
     }
 
+    private var currentExport: ExportRequest? {
+        exportRequest ?? activeDocument.map(ExportRequest.document)
+    }
+
     var exportDocument: TextExportDocument? {
-        guard let target = exportTarget ?? activeDocument else { return nil }
-        return try? TextExportDocument(
-            data: TextFileIO.encode(target.text, encoding: target.encoding, lineEnding: target.lineEnding)
-        )
+        switch currentExport {
+        case .document(let target):
+            try? TextExportDocument(data: Self.encodedContents(of: target))
+        case .copy(let data, _):
+            TextExportDocument(data: data)
+        case nil:
+            nil
+        }
     }
 
     var exportFilename: String {
-        let name = (exportTarget ?? activeDocument)?.displayName ?? "Untitled"
-        return (name as NSString).pathExtension.isEmpty ? name + ".txt" : name
+        switch currentExport {
+        case .document(let target): Self.fileName(for: target)
+        case .copy(_, let name): name
+        case nil: "Untitled.txt"
+        }
     }
 
     func handleExport(_ result: Result<URL, Error>) {
-        defer { exportTarget = nil }
+        defer { exportRequest = nil }
         switch result {
         case .success(let url):
-            guard let target = exportTarget ?? activeDocument else { return }
+            guard case .document(let target) = currentExport else {
+                recentFiles.add(url)
+                return
+            }
             let languageWasDetected = target.language == .plainText
+            drafts.remove(target.id)
             target.didSave(to: url)
+            recentFiles.add(url)
             if languageWasDetected, target.language != .plainText {
                 editors[target.id]?.setLanguage(target.language)
             }
         case .failure(let error):
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private static func encodedContents(of document: EditorDocument) throws -> Data {
+        try TextFileIO.encode(document.text, encoding: document.encoding, lineEnding: document.lineEnding,
+                              fileName: document.displayName)
+    }
+
+    /// The document's name, with an extension for its language if it doesn't have one yet.
+    private static func fileName(for document: EditorDocument) -> String {
+        let name = document.displayName
+        return (name as NSString).pathExtension.isEmpty ? "\(name).\(document.language.fileExtension)" : name
+    }
+
+    // MARK: Files panel actions
+
+    /// Saves an unsaved draft to a file, opening it first if needed.
+    func saveDraft(_ draft: Draft) {
+        openDraft(draft)
+        if let document = documents.first(where: { $0.id == draft.id }) { saveAs(document) }
+    }
+
+    /// The open tab for a recent file, if any.
+    func document(for file: RecentFile) -> EditorDocument? {
+        documents.first { $0.matches(URL(fileURLWithPath: file.path)) }
+    }
+
+    /// Saves a recent file's unsaved changes, or saves a copy of it somewhere else.
+    func saveRecent(_ file: RecentFile) {
+        if let document = document(for: file), document.isDirty {
+            save(document)
+            return
+        }
+        do {
+            let data = try TextFileIO.coordinatedRead(recentFiles.resolve(file))
+            exportRequest = .copy(data, name: file.name)
+            isExporting = true
+        } catch {
+            errorMessage = "“\(file.name)” couldn't be read. It may have been moved or deleted."
+        }
+    }
+
+    func shareDraft(_ draft: Draft) {
+        do {
+            if let document = documents.first(where: { $0.id == draft.id }) {
+                try share(Self.encodedContents(of: document), name: Self.fileName(for: document))
+            } else if let text = drafts.text(for: draft.id) {
+                let name = "\(draft.name).\(draft.language.fileExtension)"
+                try share(TextFileIO.encode(text, encoding: .utf8, lineEnding: draft.lineEnding), name: name)
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Shares what's in the editor if the file is open, otherwise the file as saved.
+    func shareRecent(_ file: RecentFile) {
+        do {
+            if let document = document(for: file) {
+                try share(Self.encodedContents(of: document), name: file.name)
+            } else {
+                try share(TextFileIO.coordinatedRead(recentFiles.resolve(file)), name: file.name)
+            }
+        } catch {
+            errorMessage = "“\(file.name)” couldn't be shared: \(error.localizedDescription)"
+        }
+    }
+
+    /// Writes a temporary copy for the share sheet, so other apps get a proper file name.
+    private func share(_ data: Data, name: String) throws {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("Share", isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(name)
+        try data.write(to: url)
+        sharedFile = SharedFile(url: url)
+    }
+
+    func shareDidFinish() {
+        if let folder = sharedFile?.url.deletingLastPathComponent() {
+            try? FileManager.default.removeItem(at: folder)
+        }
+        sharedFile = nil
+    }
+
+    // MARK: Shared from other apps
+
+    /// Opens text and files sent from other apps' share sheets as new unsaved tabs.
+    func importSharedItems() {
+        for item in SharedInbox.takeAll() {
+            do {
+                let decoded = try TextFileIO.decode(item.data, fileName: item.name ?? "Shared text")
+                let document = EditorDocument(untitledName: item.name ?? nextUntitledName(), decoded: decoded)
+                insert(document)
+                drafts.save(document)
+            } catch {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 
@@ -202,6 +387,7 @@ final class WorkspaceModel {
         guard let index = documents.firstIndex(where: { $0.id == document.id }) else { return }
         let wasActive = document.id == activeID
         documents.remove(at: index)
+        if document.isUntitled { drafts.remove(document.id) }
         editors[document.id]?.document.textStorage.delegate = nil
         editors[document.id] = nil
         if wasActive {
@@ -264,13 +450,20 @@ final class WorkspaceModel {
 
     func setLanguage(_ language: Language) {
         activeEditor?.setLanguage(language)
+        if let document = activeDocument, document.isUntitled { drafts.scheduleSave(document) }
     }
 
     func setLineEnding(_ lineEnding: LineEnding) {
         guard let document = activeDocument, document.lineEnding != lineEnding else { return }
         document.lineEnding = lineEnding
         document.isDirty = true
+        if document.isUntitled { drafts.scheduleSave(document) }
     }
+}
+
+struct SharedFile: Identifiable {
+    let url: URL
+    var id: URL { url }
 }
 
 /// Wraps already-encoded bytes for `fileExporter`.

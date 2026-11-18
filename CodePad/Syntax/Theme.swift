@@ -32,6 +32,7 @@ enum Theme {
     static let activeTab = UIColor(light: 0xFFFFFF, dark: 0x1E1E1E)
     static let statusBar = UIColor(light: 0x007ACC, dark: 0x007ACC)
     static let widgetBackground = UIColor(light: 0xF3F3F3, dark: 0x252526)
+    static let sidebarBackground = UIColor(light: 0xF3F3F3, dark: 0x252526)
 
     static func color(for token: TokenType) -> UIColor {
         switch token {

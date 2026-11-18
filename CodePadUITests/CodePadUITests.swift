@@ -29,7 +29,7 @@ import XCTest
         try longLines.joined(separator: "\n").write(to: longFile, atomically: true, encoding: .utf8)
 
         app = XCUIApplication()
-        app.launchArguments = ["-DebugOpenFiles", "\(notesFile.path),\(swiftFile.path)"]
+        app.launchArguments = ["-DebugResetState", "YES", "-DebugOpenFiles", "\(notesFile.path),\(swiftFile.path)"]
         app.launch()
     }
 
@@ -251,6 +251,93 @@ import XCTest
         app.buttons["notes.txt"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["notes.txt"].waitForExistence(timeout: 3))
         XCTAssertTrue(editorText.hasPrefix("first line"))
+    }
+
+    private var sidebar: XCUIElement { app.otherElements["sidebar"] }
+
+    private func sidebarButton(_ prefix: String) -> XCUIElement {
+        sidebar.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+    }
+
+    func testFilesPanelShowsOnLaunchAndClosesOnNewFile() {
+        app.terminate()
+        app.launchArguments = ["-DebugResetState", "YES"]
+        app.launch()
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 5))
+
+        sidebar.buttons["New File"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Untitled-1"].waitForExistence(timeout: 3))
+        XCTAssertTrue(sidebar.waitForNonExistence(timeout: 3))
+
+        app.buttons["Show Files"].tap()
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
+    }
+
+    func testUnsavedNewFileSurvivesRelaunch() {
+        app.buttons["New File"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Untitled-1"].waitForExistence(timeout: 3))
+        editor.tap()
+        editor.typeText("draft text")
+        sleep(2)                                   // autosave runs after a pause in typing
+
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        let draft = sidebarButton("Untitled-1")
+        XCTAssertTrue(draft.waitForExistence(timeout: 5))
+        draft.tap()
+        XCTAssertTrue(app.navigationBars["Untitled-1"].waitForExistence(timeout: 3))
+        XCTAssertEqual(editorText, "draft text")
+
+        // Discarding the changes deletes the draft.
+        app.buttons["Close, unsaved changes"].firstMatch.tap()
+        app.buttons["Don't Save"].tap()
+        if !sidebar.exists { app.buttons["Show Files"].tap() }
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
+        XCTAssertFalse(sidebarButton("Untitled-1").exists)
+    }
+
+    func testRecentFilesReopenAfterRelaunch() {
+        XCTAssertTrue(app.navigationBars["main.swift"].waitForExistence(timeout: 5))
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        let recent = sidebarButton("notes.txt")
+        XCTAssertTrue(recent.waitForExistence(timeout: 5))
+        recent.tap()
+        XCTAssertTrue(app.navigationBars["notes.txt"].waitForExistence(timeout: 3))
+        XCTAssertTrue(editorText.hasPrefix("first line"))
+    }
+
+    private func showFiles() {
+        if !sidebar.exists { app.buttons["Show Files"].tap() }
+        XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
+    }
+
+    func testSwipeToDeleteDraft() {
+        app.buttons["New File"].firstMatch.tap()
+        editor.tap()
+        editor.typeText("throwaway")
+        sleep(2)                                   // autosave runs after a pause in typing
+        showFiles()
+
+        let draft = sidebarButton("Untitled-1")
+        XCTAssertTrue(draft.waitForExistence(timeout: 3))
+        draft.swipeLeft()
+        sidebar.buttons["Delete"].tap()
+        XCTAssertTrue(draft.waitForNonExistence(timeout: 3))
+        XCTAssertFalse(app.navigationBars["Untitled-1"].exists, "deleting a draft closes its tab")
+    }
+
+    func testLongPressRecentFileOffersSaveShareRemove() {
+        showFiles()
+        let recent = sidebarButton("notes.txt")
+        XCTAssertTrue(recent.waitForExistence(timeout: 3))
+        recent.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["Save a Copy…"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Remove from Recent"].exists)
+        app.buttons["Share…"].tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 5), "share sheet didn't appear")
     }
 
     /// Regression: plain-text files used to render in default black on the dark theme.

@@ -1,10 +1,11 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Window layout: tabs, editor (with find widget) and status bar.
+/// Window layout: Files panel, tabs, editor (with find widget) and status bar.
 struct ContentView: View {
     @State private var workspace = WorkspaceModel()
     @Bindable private var settings = EditorSettings.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -14,7 +15,27 @@ struct ContentView: View {
         .preferredColorScheme(settings.theme.colorScheme)
         .focusedSceneValue(\.workspace, workspace)
         .onChange(of: settings.revision) { workspace.applySettings() }
-        .onOpenURL { workspace.open($0) }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                workspace.importSharedItems()
+            } else {
+                // The app can be terminated without notice once it's in the background.
+                workspace.drafts.flush()
+            }
+        }
+        .onAppear { workspace.importSharedItems() }
+        .onOpenURL { url in
+            if url.scheme == SharedInbox.openURL.scheme {
+                workspace.importSharedItems()
+            } else {
+                workspace.open(url)
+            }
+        }
+        .sheet(item: $workspace.sharedFile, onDismiss: { workspace.shareDidFinish() }) { file in
+            ActivityView(items: [file.url]) { workspace.sharedFile = nil }
+                .presentationDetents([.medium, .large])
+                .ignoresSafeArea()
+        }
         .fileImporter(
             isPresented: $workspace.isImporting,
             allowedContentTypes: WorkspaceModel.openableContentTypes,
@@ -54,6 +75,22 @@ struct ContentView: View {
     }
 }
 
+/// The system share sheet.
+private struct ActivityView: UIViewControllerRepresentable {
+    let items: [Any]
+    let onComplete: () -> Void
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, completed, _, _ in
+            if completed { onComplete() }
+        }
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
 /// Registers the workspace with its window so UIKit menu commands can find it.
 private struct WindowRegistration: UIViewRepresentable {
     let workspace: WorkspaceModel
@@ -86,8 +123,59 @@ private struct WindowRegistration: UIViewRepresentable {
 private struct EditorArea: View {
     @Bindable var workspace: WorkspaceModel
     @State private var goToLineText = ""
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
+        Group {
+            if sizeClass == .compact {
+                // iPhone: the panel slides over the editor.
+                ZStack(alignment: .leading) {
+                    editorColumn
+                    if workspace.isSidebarVisible {
+                        Color.black.opacity(0.3)
+                            .ignoresSafeArea()
+                            .onTapGesture { workspace.isSidebarVisible = false }
+                            .accessibilityHidden(true)
+                            .transition(.opacity)
+                        SidebarView(workspace: workspace)
+                            .containerRelativeFrame(.horizontal) { width, _ in min(320, width * 0.85) }
+                            .transition(.move(edge: .leading))
+                    }
+                }
+            } else {
+                // iPad: the panel sits beside the editor.
+                HStack(spacing: 0) {
+                    if workspace.isSidebarVisible {
+                        SidebarView(workspace: workspace)
+                            .frame(width: 260)
+                            .overlay(alignment: .trailing) { Divider() }
+                            .transition(.move(edge: .leading))
+                    }
+                    editorColumn
+                }
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: workspace.isSidebarVisible)
+        .onChange(of: workspace.activeID) { _, id in
+            // On iPhone the panel covers the editor, so get it out of the way once a file opens.
+            if sizeClass == .compact, id != nil { workspace.isSidebarVisible = false }
+        }
+        .navigationTitle(workspace.activeDocument?.displayName ?? "CodePad")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbar }
+        .alert("Go to Line", isPresented: $workspace.isGoToLinePresented) {
+            TextField("Line[:Column]", text: $goToLineText)
+                .keyboardType(.numbersAndPunctuation)
+            Button("Go") { goToLine() }
+            Button("Cancel", role: .cancel) { goToLineText = "" }
+        } message: {
+            if let document = workspace.activeDocument {
+                Text("Current Line: \(document.cursorLine), Character: \(document.cursorColumn). Type a line number between 1 and \(document.lineCount) to navigate to.")
+            }
+        }
+    }
+
+    private var editorColumn: some View {
         VStack(spacing: 0) {
             if let document = workspace.activeDocument {
                 TabBarView(workspace: workspace)
@@ -108,19 +196,6 @@ private struct EditorArea: View {
         }
         .background(Color(Theme.background).ignoresSafeArea())
         .animation(.easeOut(duration: 0.12), value: workspace.find.isVisible)
-        .navigationTitle(workspace.activeDocument?.displayName ?? "CodePad")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbar }
-        .alert("Go to Line", isPresented: $workspace.isGoToLinePresented) {
-            TextField("Line[:Column]", text: $goToLineText)
-                .keyboardType(.numbersAndPunctuation)
-            Button("Go") { goToLine() }
-            Button("Cancel", role: .cancel) { goToLineText = "" }
-        } message: {
-            if let document = workspace.activeDocument {
-                Text("Current Line: \(document.cursorLine), Character: \(document.cursorColumn). Type a line number between 1 and \(document.lineCount) to navigate to.")
-            }
-        }
     }
 
     private func goToLine() {
@@ -132,6 +207,12 @@ private struct EditorArea: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button(workspace.isSidebarVisible ? "Hide Files" : "Show Files", systemImage: "sidebar.left") {
+                workspace.isSidebarVisible.toggle()
+            }
+            .help("Toggle Files Panel (⌘B)")
+        }
         if workspace.documents.count > 1 {
             ToolbarItem(placement: .topBarLeading) {
                 Menu {

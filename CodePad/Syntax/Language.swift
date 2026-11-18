@@ -71,6 +71,31 @@ nonisolated enum Language: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Extension used when an untitled document needs a file name (Save As, Share).
+    var fileExtension: String {
+        switch self {
+        case .plainText: "txt"
+        case .swift: "swift"
+        case .javascript: "js"
+        case .typescript: "ts"
+        case .python: "py"
+        case .json: "json"
+        case .html: "html"
+        case .xml: "xml"
+        case .css: "css"
+        case .c: "c"
+        case .cpp: "cpp"
+        case .objectiveC: "m"
+        case .java: "java"
+        case .kotlin: "kt"
+        case .go: "go"
+        case .rust: "rs"
+        case .shell: "sh"
+        case .yaml: "yaml"
+        case .markdown: "md"
+        }
+    }
+
     static func detect(fileName: String) -> Language {
         let lower = fileName.lowercased()
         switch lower {

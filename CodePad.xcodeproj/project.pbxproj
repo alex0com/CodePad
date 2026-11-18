@@ -10,28 +10,37 @@
 		21C0E9FE06CB22ADB229E21F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEB2809212CEFE569FC0BEB /* SettingsView.swift */; };
 		24A4DED5C7E7DEA9CE843A3C /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 789F1F6EC6B6E4A1498A971C /* StatusBarView.swift */; };
 		359F4CC3704511B2457E6CB4 /* Grammars.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B85C8C47B988E40801305A /* Grammars.swift */; };
+		3B62582820FE8002FC5A1A64 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBB55BFE272D357B9CA9C97 /* SharedInbox.swift */; };
 		3EC4DE826B9274E97A9DD8A2 /* FindBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738F392ED8651DDD03A4B0DE /* FindBarView.swift */; };
 		3F567DACC914CEF71D6EBE3D /* LineIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F8B578392D1B0F56EC00B9 /* LineIndex.swift */; };
+		4334D87DD9E9A2D78D3B1109 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBB55BFE272D357B9CA9C97 /* SharedInbox.swift */; };
 		4F5670F4904E13690C1A3875 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 977E9B413076A49239EB6A03 /* Assets.xcassets */; };
+		51033706D2A3FB5C98E14BB0 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8E064EA2F10B4214C0796 /* ShareViewController.swift */; };
 		5342D06B3809D5F8EF15319A /* SyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52EC4F639DA8AC543A92841 /* SyntaxHighlighter.swift */; };
 		57A627510DD4C87AEC4325AE /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE499408F0C2DE056508085F /* Language.swift */; };
 		5B50A22DADEB4109D28186FD /* EditorCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8347D16C3973D1C713484 /* EditorCoreTests.swift */; };
 		60C3365700340A2FE3925041 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63424A4676B6982BC35811FD /* EditorView.swift */; };
 		72C19D00D78DEFFC82F16077 /* CodePadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E3074B4BE0729E93EF1B72 /* CodePadApp.swift */; };
+		76B50F30FD0DFDDCFD5ADBF8 /* TextFileIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D1120843C210F31FFBDBFB /* TextFileIO.swift */; };
 		76C796D2D0AE5FC18E19F9D4 /* TabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201D7642BED32DAB98A60F88 /* TabBarView.swift */; };
 		7B8143ADE3EE55DDC9D93E12 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397F5A262CA24692DB25615E /* ContentView.swift */; };
 		821560E844903364347298AD /* EditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB76519D19AC3C2D5EB7541 /* EditorViewController.swift */; };
 		919786996399DA5E89B9CE41 /* KeyboardAccessoryBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FDA258A1678FDE3015E677 /* KeyboardAccessoryBar.swift */; };
 		9454C24C7313CB11605C0613 /* CodePadUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE193E770F16E23AA47A2232 /* CodePadUITests.swift */; };
 		A2B9595C436C4C150392F72E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 358A193CC258308F946E54BF /* Theme.swift */; };
+		A4367472BC80D36A8C5A4C18 /* SharedInboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F335423B276E0858ECE7A2A /* SharedInboxTests.swift */; };
 		A4BE4261A1D5117B420F6A39 /* SearchEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF78F6EDF185B026C0E0C521 /* SearchEngineTests.swift */; };
 		A64FF5F6D7E2C8B81EA2F201 /* SearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677E5CA7F216D2912AC03666 /* SearchEngine.swift */; };
 		AE9BA4E9ECD392D77DD7BE54 /* WindowCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE61402CF840DBA991D17B73 /* WindowCommands.swift */; };
+		AF919D0FBDAF696006A0A9F9 /* DraftStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC4F2AC616DFCAD01DCBD06 /* DraftStore.swift */; };
 		B82098004D0FE82C3A173D5E /* CodeTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D13D3510E897D1A0726E1A3 /* CodeTextView.swift */; };
+		CAE758BF28999513C5123FE3 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DAA7178C273EF78F84931EB /* SidebarView.swift */; };
 		CE3D0919666220F9C5026A67 /* TextFileIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D1120843C210F31FFBDBFB /* TextFileIO.swift */; };
 		D56A8729051CB2B13B02C958 /* EditorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A6D5F324F2A9262C3CD38E /* EditorSettings.swift */; };
 		D8DCAC3DB02B04757AEB46BF /* WorkspaceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA8E30AD9B04C21418974D1 /* WorkspaceModel.swift */; };
+		DDDFC2DA93A6B225093A3C48 /* RecentFilesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090C17F90CC4FA3DBB754F0B /* RecentFilesStore.swift */; };
 		DE857E3F9DE5843342B1DD20 /* FindModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECF6BD4E956ED675F2C0576 /* FindModel.swift */; };
+		E4BB4D4C1DD3952F2EA56B70 /* CodePadShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A95BC72A1545815168C4C66A /* CodePadShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E608317E916D27404A09B182 /* EditorDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF74D7182299CD87F9A10E6 /* EditorDocument.swift */; };
 		F6B626FA5591B08C86CF5AA3 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3FC36949A834C3B08ADDE5 /* AppCommands.swift */; };
 		FB9521CEB8D5FA8598DB27B1 /* LineNumberGutterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3BD0617B3C1B697BCF8C16 /* LineNumberGutterView.swift */; };
@@ -45,6 +54,13 @@
 			remoteGlobalIDString = 3747DCAD73118146F1B948D6;
 			remoteInfo = CodePad;
 		};
+		9F12FEAC66B08E432A730BDF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EEA854F302B5E3D2687BDBFF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5BA8143D32F89114A4874C11;
+			remoteInfo = CodePadShare;
+		};
 		BB2BCEEB09C3FA136BC6320C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EEA854F302B5E3D2687BDBFF /* Project object */;
@@ -54,11 +70,29 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		2E35EB28EC521946ECD4B76A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E4BB4D4C1DD3952F2EA56B70 /* CodePadShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		090C17F90CC4FA3DBB754F0B /* RecentFilesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentFilesStore.swift; sourceTree = "<group>"; };
 		0CF74D7182299CD87F9A10E6 /* EditorDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorDocument.swift; sourceTree = "<group>"; };
 		1326387416A0B9DB2B7D5F82 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		201D7642BED32DAB98A60F88 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
+		2F335423B276E0858ECE7A2A /* SharedInboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInboxTests.swift; sourceTree = "<group>"; };
 		30E3074B4BE0729E93EF1B72 /* CodePadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodePadApp.swift; sourceTree = "<group>"; };
+		32BE332932A6D00F8AE77FBF /* CodePadShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CodePadShare.entitlements; sourceTree = "<group>"; };
+		35068DEF58B95B42E5C8878E /* CodePad.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CodePad.entitlements; sourceTree = "<group>"; };
 		358A193CC258308F946E54BF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		397F5A262CA24692DB25615E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		3E6F30C656BA660D3F66CA52 /* CodePadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodePadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -69,21 +103,27 @@
 		738F392ED8651DDD03A4B0DE /* FindBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindBarView.swift; sourceTree = "<group>"; };
 		789F1F6EC6B6E4A1498A971C /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
 		78FDA258A1678FDE3015E677 /* KeyboardAccessoryBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardAccessoryBar.swift; sourceTree = "<group>"; };
+		7BBB55BFE272D357B9CA9C97 /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
 		7E85E3FDA74A4BEC3738D88A /* CodePad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CodePad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7ECF6BD4E956ED675F2C0576 /* FindModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindModel.swift; sourceTree = "<group>"; };
 		8EBD11D75D8537DB23D2F51B /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		93D1120843C210F31FFBDBFB /* TextFileIO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFileIO.swift; sourceTree = "<group>"; };
 		977E9B413076A49239EB6A03 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9DAA7178C273EF78F84931EB /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
 		A7B8347D16C3973D1C713484 /* EditorCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorCoreTests.swift; sourceTree = "<group>"; };
+		A95BC72A1545815168C4C66A /* CodePadShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CodePadShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABA8E30AD9B04C21418974D1 /* WorkspaceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceModel.swift; sourceTree = "<group>"; };
 		ABEB2809212CEFE569FC0BEB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		AE499408F0C2DE056508085F /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		B4C8E064EA2F10B4214C0796 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		B52EC4F639DA8AC543A92841 /* SyntaxHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntaxHighlighter.swift; sourceTree = "<group>"; };
 		C9B85C8C47B988E40801305A /* Grammars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Grammars.swift; sourceTree = "<group>"; };
+		CBC4F2AC616DFCAD01DCBD06 /* DraftStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftStore.swift; sourceTree = "<group>"; };
 		CE3BD0617B3C1B697BCF8C16 /* LineNumberGutterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineNumberGutterView.swift; sourceTree = "<group>"; };
 		D4A6D5F324F2A9262C3CD38E /* EditorSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSettings.swift; sourceTree = "<group>"; };
 		DC3FC36949A834C3B08ADDE5 /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
 		DF78F6EDF185B026C0E0C521 /* SearchEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEngineTests.swift; sourceTree = "<group>"; };
+		E6FB1A672FEFBAEB90DD1122 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F33330521AF9E77EFE3864A0 /* CodePadUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodePadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F8F8B578392D1B0F56EC00B9 /* LineIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineIndex.swift; sourceTree = "<group>"; };
 		FE193E770F16E23AA47A2232 /* CodePadUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodePadUITests.swift; sourceTree = "<group>"; };
@@ -96,6 +136,7 @@
 			children = (
 				397F5A262CA24692DB25615E /* ContentView.swift */,
 				ABEB2809212CEFE569FC0BEB /* SettingsView.swift */,
+				9DAA7178C273EF78F84931EB /* SidebarView.swift */,
 				789F1F6EC6B6E4A1498A971C /* StatusBarView.swift */,
 				201D7642BED32DAB98A60F88 /* TabBarView.swift */,
 			);
@@ -106,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				8F1DDF02BFEFC53E5D6AEEE4 /* CodePad */,
+				3E8C99809F0B2AD80559171C /* CodePadShare */,
 				B16EE559D8E10DCAF1813708 /* CodePadTests */,
 				5B2E0A7F87259BD22C4B71B5 /* CodePadUITests */,
 				E2BB464B7D4FDC52EA4A9A69 /* Config */,
@@ -117,9 +159,20 @@
 			isa = PBXGroup;
 			children = (
 				977E9B413076A49239EB6A03 /* Assets.xcassets */,
+				35068DEF58B95B42E5C8878E /* CodePad.entitlements */,
 				1326387416A0B9DB2B7D5F82 /* Info.plist */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		3E8C99809F0B2AD80559171C /* CodePadShare */ = {
+			isa = PBXGroup;
+			children = (
+				32BE332932A6D00F8AE77FBF /* CodePadShare.entitlements */,
+				E6FB1A672FEFBAEB90DD1122 /* Info.plist */,
+				B4C8E064EA2F10B4214C0796 /* ShareViewController.swift */,
+			);
+			path = CodePadShare;
 			sourceTree = "<group>";
 		};
 		472A17791683E86A3158D414 /* Editor */ = {
@@ -156,8 +209,10 @@
 		70B135C2FF0FDE7AFDC593E2 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				CBC4F2AC616DFCAD01DCBD06 /* DraftStore.swift */,
 				0CF74D7182299CD87F9A10E6 /* EditorDocument.swift */,
 				D4A6D5F324F2A9262C3CD38E /* EditorSettings.swift */,
+				090C17F90CC4FA3DBB754F0B /* RecentFilesStore.swift */,
 				93D1120843C210F31FFBDBFB /* TextFileIO.swift */,
 				ABA8E30AD9B04C21418974D1 /* WorkspaceModel.swift */,
 			);
@@ -168,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				7E85E3FDA74A4BEC3738D88A /* CodePad.app */,
+				A95BC72A1545815168C4C66A /* CodePadShare.appex */,
 				3E6F30C656BA660D3F66CA52 /* CodePadTests.xctest */,
 				F33330521AF9E77EFE3864A0 /* CodePadUITests.xctest */,
 			);
@@ -182,6 +238,7 @@
 				70B135C2FF0FDE7AFDC593E2 /* Model */,
 				378A5E89A919B7A2AD192473 /* Resources */,
 				5616F6E9DAC57156352970C4 /* Search */,
+				F85ADD9B995DA1833246522D /* Shared */,
 				9FEB65B144272A0FDC2716BF /* Syntax */,
 				0F5F3B3FF522C6342938106B /* UI */,
 			);
@@ -214,6 +271,7 @@
 			children = (
 				A7B8347D16C3973D1C713484 /* EditorCoreTests.swift */,
 				DF78F6EDF185B026C0E0C521 /* SearchEngineTests.swift */,
+				2F335423B276E0858ECE7A2A /* SharedInboxTests.swift */,
 			);
 			path = CodePadTests;
 			sourceTree = "<group>";
@@ -226,6 +284,14 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
+		F85ADD9B995DA1833246522D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7BBB55BFE272D357B9CA9C97 /* SharedInbox.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -235,10 +301,12 @@
 			buildPhases = (
 				C266B47C3C90D9A7E2243CF1 /* Sources */,
 				925456AC776B73F07BC5517A /* Resources */,
+				2E35EB28EC521946ECD4B76A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				9B13466A62D77E9D184BD936 /* PBXTargetDependency */,
 			);
 			name = CodePad;
 			packageProductDependencies = (
@@ -246,6 +314,23 @@
 			productName = CodePad;
 			productReference = 7E85E3FDA74A4BEC3738D88A /* CodePad.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5BA8143D32F89114A4874C11 /* CodePadShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 53BA3F42E0531592323CFD9D /* Build configuration list for PBXNativeTarget "CodePadShare" */;
+			buildPhases = (
+				74C9A9C188C967391DA9D30D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CodePadShare;
+			packageProductDependencies = (
+			);
+			productName = CodePadShare;
+			productReference = A95BC72A1545815168C4C66A /* CodePadShare.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		8A098C81146EAA43C4078A72 /* CodePadUITests */ = {
 			isa = PBXNativeTarget;
@@ -296,6 +381,10 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					5BA8143D32F89114A4874C11 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					8A098C81146EAA43C4078A72 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -322,6 +411,7 @@
 			projectRoot = "";
 			targets = (
 				3747DCAD73118146F1B948D6 /* CodePad */,
+				5BA8143D32F89114A4874C11 /* CodePadShare */,
 				CAB07CA2B8ED1F5C6F9B055F /* CodePadTests */,
 				8A098C81146EAA43C4078A72 /* CodePadUITests */,
 			);
@@ -340,12 +430,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		74C9A9C188C967391DA9D30D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51033706D2A3FB5C98E14BB0 /* ShareViewController.swift in Sources */,
+				4334D87DD9E9A2D78D3B1109 /* SharedInbox.swift in Sources */,
+				76B50F30FD0DFDDCFD5ADBF8 /* TextFileIO.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		849AF1820CF3B8CA3B683DC5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				5B50A22DADEB4109D28186FD /* EditorCoreTests.swift in Sources */,
 				A4BE4261A1D5117B420F6A39 /* SearchEngineTests.swift in Sources */,
+				A4367472BC80D36A8C5A4C18 /* SharedInboxTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -357,6 +458,7 @@
 				72C19D00D78DEFFC82F16077 /* CodePadApp.swift in Sources */,
 				B82098004D0FE82C3A173D5E /* CodeTextView.swift in Sources */,
 				7B8143ADE3EE55DDC9D93E12 /* ContentView.swift in Sources */,
+				AF919D0FBDAF696006A0A9F9 /* DraftStore.swift in Sources */,
 				E608317E916D27404A09B182 /* EditorDocument.swift in Sources */,
 				D56A8729051CB2B13B02C958 /* EditorSettings.swift in Sources */,
 				60C3365700340A2FE3925041 /* EditorView.swift in Sources */,
@@ -368,8 +470,11 @@
 				57A627510DD4C87AEC4325AE /* Language.swift in Sources */,
 				3F567DACC914CEF71D6EBE3D /* LineIndex.swift in Sources */,
 				FB9521CEB8D5FA8598DB27B1 /* LineNumberGutterView.swift in Sources */,
+				DDDFC2DA93A6B225093A3C48 /* RecentFilesStore.swift in Sources */,
 				A64FF5F6D7E2C8B81EA2F201 /* SearchEngine.swift in Sources */,
 				21C0E9FE06CB22ADB229E21F /* SettingsView.swift in Sources */,
+				3B62582820FE8002FC5A1A64 /* SharedInbox.swift in Sources */,
+				CAE758BF28999513C5123FE3 /* SidebarView.swift in Sources */,
 				24A4DED5C7E7DEA9CE843A3C /* StatusBarView.swift in Sources */,
 				5342D06B3809D5F8EF15319A /* SyntaxHighlighter.swift in Sources */,
 				76C796D2D0AE5FC18E19F9D4 /* TabBarView.swift in Sources */,
@@ -401,23 +506,46 @@
 			target = 3747DCAD73118146F1B948D6 /* CodePad */;
 			targetProxy = 7E64C30E197B0B31E717F362 /* PBXContainerItemProxy */;
 		};
+		9B13466A62D77E9D184BD936 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5BA8143D32F89114A4874C11 /* CodePadShare */;
+			targetProxy = 9F12FEAC66B08E432A730BDF /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		104964B6B340C1BA9B1E7EE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CodePadShare/CodePadShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CodePadShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CODEPAD_BUNDLE_ID_PREFIX).codepad.share";
+				PRODUCT_NAME = CodePadShare;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		5138A3ACE986B25F3A1688B8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CodePad/Resources/CodePad.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = CodePad/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CODEPAD_BUNDLE_ID_PREFIX).codepad";
 				PRODUCT_NAME = CodePad;
 				SDKROOT = iphoneos;
@@ -477,8 +605,10 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODEPAD_APP_GROUP = "group.$(CODEPAD_BUNDLE_ID_PREFIX).codepad";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -497,6 +627,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -545,8 +676,10 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODEPAD_APP_GROUP = "group.$(CODEPAD_BUNDLE_ID_PREFIX).codepad";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -559,6 +692,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -572,20 +706,38 @@
 			};
 			name = Release;
 		};
+		CB357D737AD3409F266F7AF9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CodePadShare/CodePadShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CodePadShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CODEPAD_BUNDLE_ID_PREFIX).codepad.share";
+				PRODUCT_NAME = CodePadShare;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		D533FBB8A5D2CB42DD4F3CD9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CodePad/Resources/CodePad.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = CodePad/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CODEPAD_BUNDLE_ID_PREFIX).codepad";
 				PRODUCT_NAME = CodePad;
 				SDKROOT = iphoneos;
@@ -653,6 +805,15 @@
 			buildConfigurations = (
 				8B5EF7360F7C0B34932D5BBF /* Debug */,
 				939416043240B45966F9186E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		53BA3F42E0531592323CFD9D /* Build configuration list for PBXNativeTarget "CodePadShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				104964B6B340C1BA9B1E7EE5 /* Debug */,
+				CB357D737AD3409F266F7AF9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

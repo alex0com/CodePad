@@ -3,7 +3,7 @@ import UIKit
 /// One open editor tab. The text lives in `textStorage`, which the tab's text view edits directly.
 @Observable
 final class EditorDocument: Identifiable {
-    let id = UUID()
+    let id: UUID
     var url: URL?
     private(set) var untitledName: String?
     var language: Language
@@ -24,6 +24,7 @@ final class EditorDocument: Identifiable {
     var text: String { textStorage.string }
 
     init(untitledName: String) {
+        id = UUID()
         self.untitledName = untitledName
         language = .plainText
         encoding = .utf8
@@ -32,11 +33,34 @@ final class EditorDocument: Identifiable {
     }
 
     init(url: URL, decoded: DecodedText) {
+        id = UUID()
         self.url = url
         language = Language.detect(fileName: url.lastPathComponent)
         encoding = decoded.encoding
         lineEnding = decoded.lineEnding
         textStorage = NSTextStorage(string: decoded.text)
+    }
+
+    /// A new unsaved document with content shared from another app.
+    init(untitledName: String, decoded: DecodedText) {
+        id = UUID()
+        self.untitledName = untitledName
+        language = Language.detect(fileName: untitledName)
+        encoding = decoded.encoding
+        lineEnding = decoded.lineEnding
+        textStorage = NSTextStorage(string: decoded.text)
+        isDirty = true
+    }
+
+    /// Reopens an untitled document saved by `DraftStore`.
+    init(draft: Draft, text: String) {
+        id = draft.id
+        untitledName = draft.name
+        language = draft.language
+        encoding = .utf8
+        lineEnding = draft.lineEnding
+        textStorage = NSTextStorage(string: text)
+        isDirty = true
     }
 
     func save() throws {

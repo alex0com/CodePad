@@ -13,22 +13,50 @@ settings:
     SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_STYLE: Automatic
+    # Shared container where the share extension leaves text for the app.
+    CODEPAD_APP_GROUP: group.$(CODEPAD_BUNDLE_ID_PREFIX).codepad
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
 targets:
   CodePad:
     type: application
     platform: iOS
     sources:
       - path: CodePad
+    dependencies:
+      - target: CodePadShare
+    entitlements:
+      path: CodePad/Resources/CodePad.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(CODEPAD_APP_GROUP)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(CODEPAD_BUNDLE_ID_PREFIX).codepad
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         PRODUCT_NAME: CodePad
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_FILE: CodePad/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+  CodePadShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CodePadShare
+      - path: CodePad/Shared
+      - path: CodePad/Model/TextFileIO.swift
+    entitlements:
+      path: CodePadShare/CodePadShare.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(CODEPAD_APP_GROUP)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(CODEPAD_BUNDLE_ID_PREFIX).codepad.share
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        PRODUCT_NAME: CodePadShare
+        INFOPLIST_FILE: CodePadShare/Info.plist
         GENERATE_INFOPLIST_FILE: NO
   CodePadTests:
     type: bundle.unit-test

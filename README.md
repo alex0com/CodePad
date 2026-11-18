@@ -33,6 +33,12 @@ written in Swift with SwiftUI and UIKit (TextKit) and has no third-party depende
   Python, JSON, HTML/XML, CSS/SCSS, C/C++/Objective-C, Java/Kotlin, Go, Rust, shell scripts, YAML and Markdown
 - **Files**: open and save files in place from the Files app (iCloud Drive, On My iPad/iPhone, and
   other providers); preserves encoding (UTF-8, UTF-8 BOM, UTF-16, Latin-1) and line endings (LF/CRLF)
+- **Files panel**: shown when a window opens, lists unsaved new files and recently opened files.
+  New files are autosaved as drafts in the app's private storage (not visible in the Files app), so
+  quitting the app never loses them; a draft is deleted once it's saved to a file or closed with Don't Save
+  - Swipe a draft to delete it, or a recent file to remove it from the list; long-press for Save, Share and Delete
+- **Share to CodePad**: choose CodePad in another app's share sheet to open shared text or text files as new
+  unsaved tabs. The share extension passes them to the app through an App Group container
 - **Status bar**: cursor position, indentation, encoding, line endings and language mode
 - **Go to Line**, light/dark/system theme, adjustable font size and tab size
 - **Keyboard**: shortcuts for every command on iPad, a shortcuts bar (with pointer tooltips) above
@@ -52,6 +58,7 @@ written in Swift with SwiftUI and UIKit (TextKit) and has no third-party depende
 | Next / Previous Editor | ⇧⌘] / ⇧⌘[ |
 | Indent / Outdent | Tab / ⇧Tab, or ⌘] / ⌘[ |
 | Zoom In / Out / Reset | ⌘= / ⌘- / ⌘0 |
+| Toggle Files Panel | ⌘B |
 | Settings | ⌘, |
 
 ## Requirements
@@ -140,8 +147,10 @@ CodePad/
 ├── Search/     Search engine, find model and find widget
 ├── Syntax/     Language detection, grammars, highlighter and color theme
 ├── UI/         SwiftUI views: tab bar, status bar, settings
-└── Resources/  Info.plist and asset catalog
+├── Resources/  Info.plist, entitlements and asset catalog
+└── Shared/     Code shared with the share extension (the shared inbox)
 Config/         Signing configuration (xcconfig)
+CodePadShare/   Share extension ("CodePad" in other apps' share sheets)
 CodePadTests/   Unit tests
 CodePadUITests/ UI tests
 ```

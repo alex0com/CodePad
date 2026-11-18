@@ -17,6 +17,10 @@ enum WorkspaceRegistry {
     static func workspace(for window: UIWindow) -> WorkspaceModel? {
         workspaces[ObjectIdentifier(window)]?.workspace
     }
+
+    static var allWorkspaces: [WorkspaceModel] {
+        workspaces.values.compactMap(\.workspace)
+    }
 }
 
 /// File ▸ New File / Open File… are UIKit commands (see `AppDelegate.buildMenu`). The window is
