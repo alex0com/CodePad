@@ -47,6 +47,11 @@ import XCTest
         XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: 5), .completed, "status was \(findStatus.label)", file: file, line: line)
     }
 
+    /// A tab in the tab bar. iOS 27 labels tabs "name, Close", so match the start of the label.
+    private func tab(_ name: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+    }
+
     private func focusEditor() {
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
         editor.tap()
@@ -190,11 +195,11 @@ import XCTest
         XCTAssertTrue(app.navigationBars["main.swift"].waitForExistence(timeout: 5))
         focusEditor()
         editor.typeText("A")
-        app.buttons["notes.txt"].firstMatch.tap()
+        tab("notes.txt").tap()
         XCTAssertTrue(app.navigationBars["notes.txt"].waitForExistence(timeout: 3))
         XCTAssertEqual(editorText, "first line\nsecond line\n")
 
-        app.buttons["main.swift"].firstMatch.tap()
+        tab("main.swift").tap()
         XCTAssertTrue(app.navigationBars["main.swift"].waitForExistence(timeout: 3))
         XCTAssertTrue(editorText.contains("A"))
         editor.tap()
@@ -209,10 +214,6 @@ import XCTest
         focusEditor()
         guard app.keyboards.firstMatch.waitForExistence(timeout: 3) else {
             throw XCTSkip("Needs the software keyboard (Simulator ▸ I/O ▸ Keyboard ▸ Connect Hardware Keyboard off)")
-        }
-        // Newer iOS versions label tabs "name, Close".
-        func tab(_ name: String) -> XCUIElement {
-            app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
         }
         tab("notes.txt").tap()
         XCTAssertTrue(app.navigationBars["notes.txt"].waitForExistence(timeout: 3))
