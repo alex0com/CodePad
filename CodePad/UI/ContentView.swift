@@ -6,9 +6,13 @@ struct ContentView: View {
     @State private var workspace = WorkspaceModel()
     @Bindable private var settings = EditorSettings.shared
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        NavigationStack {
+        NavigationSplitView(columnVisibility: sidebarVisibility, preferredCompactColumn: compactColumn) {
+            SidebarView(workspace: workspace)
+                .navigationSplitViewColumnWidth(min: 240, ideal: 280, max: 360)
+        } detail: {
             EditorArea(workspace: workspace)
         }
         .background(WindowRegistration(workspace: workspace))
@@ -73,6 +77,22 @@ struct ContentView: View {
             Text("Your changes will be lost if you don't save them.")
         }
     }
+
+    /// iPad: whether the Files sidebar is shown beside (or over) the editor.
+    private var sidebarVisibility: Binding<NavigationSplitViewVisibility> {
+        Binding(
+            get: { workspace.isSidebarVisible ? .all : .detailOnly },
+            set: { if sizeClass != .compact { workspace.isSidebarVisible = $0 != .detailOnly } }
+        )
+    }
+
+    /// iPhone: whether the Files list or the editor is on screen.
+    private var compactColumn: Binding<NavigationSplitViewColumn> {
+        Binding(
+            get: { workspace.isSidebarVisible ? .sidebar : .detail },
+            set: { if sizeClass == .compact { workspace.isSidebarVisible = $0 == .sidebar } }
+        )
+    }
 }
 
 /// The system share sheet.
@@ -126,41 +146,13 @@ private struct EditorArea: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        Group {
-            if sizeClass == .compact {
-                // iPhone: the panel slides over the editor.
-                ZStack(alignment: .leading) {
-                    editorColumn
-                    if workspace.isSidebarVisible {
-                        Color.black.opacity(0.3)
-                            .ignoresSafeArea()
-                            .onTapGesture { workspace.isSidebarVisible = false }
-                            .accessibilityHidden(true)
-                            .transition(.opacity)
-                        SidebarView(workspace: workspace)
-                            .containerRelativeFrame(.horizontal) { width, _ in min(320, width * 0.85) }
-                            .transition(.move(edge: .leading))
-                    }
-                }
-            } else {
-                // iPad: the panel sits beside the editor.
-                HStack(spacing: 0) {
-                    if workspace.isSidebarVisible {
-                        SidebarView(workspace: workspace)
-                            .frame(width: 260)
-                            .overlay(alignment: .trailing) { Divider() }
-                            .transition(.move(edge: .leading))
-                    }
-                    editorColumn
-                }
-            }
-        }
-        .animation(.easeInOut(duration: 0.25), value: workspace.isSidebarVisible)
+        editorColumn
         .onChange(of: workspace.activeID) { _, id in
-            // On iPhone the panel covers the editor, so get it out of the way once a file opens.
-            if sizeClass == .compact, id != nil { workspace.isSidebarVisible = false }
+            // On iPhone the Files list and the editor are separate screens: show the editor once
+            // a file opens, and go back to the list when the last one closes.
+            if sizeClass == .compact { workspace.isSidebarVisible = id == nil }
         }
-        .navigationTitle(workspace.activeDocument?.displayName ?? "CodePad")
+        .navigationTitle(workspace.activeDocument?.displayName ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .alert("Go to Line", isPresented: $workspace.isGoToLinePresented) {
@@ -175,13 +167,19 @@ private struct EditorArea: View {
         }
     }
 
+    @ViewBuilder
     private var editorColumn: some View {
-        VStack(spacing: 0) {
-            if let document = workspace.activeDocument {
+        if let document = workspace.activeDocument {
+            VStack(spacing: 0) {
                 TabBarView(workspace: workspace)
                 Divider()
                 ZStack(alignment: .topTrailing) {
-                    EditorView(workspace: workspace, document: document)
+                    if document.isPreviewing && document.canPreview {
+                        PreviewView(document: document)
+                            .id(document.id)
+                    } else {
+                        EditorView(workspace: workspace, document: document)
+                    }
                     if workspace.find.isVisible {
                         FindBarView(find: workspace.find)
                             .padding(.horizontal, 12)
@@ -190,12 +188,12 @@ private struct EditorArea: View {
                     }
                 }
                 StatusBarView(workspace: workspace, document: document)
-            } else {
-                WelcomeView(workspace: workspace)
             }
+            .background(Color(Theme.background).ignoresSafeArea())
+            .animation(.easeOut(duration: 0.12), value: workspace.find.isVisible)
+        } else {
+            WelcomeView(workspace: workspace)
         }
-        .background(Color(Theme.background).ignoresSafeArea())
-        .animation(.easeOut(duration: 0.12), value: workspace.find.isVisible)
     }
 
     private func goToLine() {
@@ -207,12 +205,6 @@ private struct EditorArea: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            Button(workspace.isSidebarVisible ? "Hide Files" : "Show Files", systemImage: "sidebar.left") {
-                workspace.isSidebarVisible.toggle()
-            }
-            .help("Toggle Files Panel (⌘B)")
-        }
         if workspace.documents.count > 1 {
             ToolbarItem(placement: .topBarLeading) {
                 Menu {
@@ -231,8 +223,14 @@ private struct EditorArea: View {
             }
         }
         ToolbarItemGroup(placement: .topBarTrailing) {
-            if workspace.activeDocument != nil {
+            if let document = workspace.activeDocument {
+                if document.canPreview {
+                    Button(document.isPreviewing ? "Edit" : "Preview",
+                           systemImage: document.isPreviewing ? "pencil" : "eye") { workspace.togglePreview() }
+                        .help("Toggle Preview (⇧⌘V)")
+                }
                 Button("Find", systemImage: "magnifyingglass") { workspace.showFind(replace: false) }
+                    .disabled(document.isPreviewing)
                     .help("Find (⌘F)")
                 Button("Save", systemImage: "square.and.arrow.down") { workspace.saveActive() }
                     .disabled(!(workspace.activeDocument?.isDirty ?? false) && !(workspace.activeDocument?.isUntitled ?? false))
@@ -262,27 +260,22 @@ private struct EditorArea: View {
     }
 }
 
-/// Empty state with VS Code's "Start" actions.
+/// Shown when no file is open.
 private struct WelcomeView: View {
     let workspace: WorkspaceModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("CodePad")
-                .font(.system(size: 34, weight: .light))
-            Text("Editing evolved, pocket-sized.")
-                .foregroundStyle(.secondary)
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Start").font(.headline)
-                Button("New File…", systemImage: "doc.badge.plus") { workspace.newFile() }
-                    .help("New File (⌘N)")
-                Button("Open File…", systemImage: "doc") { workspace.isImporting = true }
-                    .help("Open File (⌘O)")
-            }
-            .padding(.top, 8)
+        ContentUnavailableView {
+            Label("No File Open", systemImage: "doc.text")
+        } description: {
+            Text("Create a new file or open one from Files.")
+        } actions: {
+            Button("New File") { workspace.newFile() }
+                .buttonStyle(.borderedProminent)
+                .help("New File (⌘N)")
+            Button("Open File…") { workspace.isImporting = true }
+                .help("Open File (⌘O)")
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

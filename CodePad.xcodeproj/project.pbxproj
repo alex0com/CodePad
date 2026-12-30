@@ -18,6 +18,7 @@
 		51033706D2A3FB5C98E14BB0 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8E064EA2F10B4214C0796 /* ShareViewController.swift */; };
 		5342D06B3809D5F8EF15319A /* SyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52EC4F639DA8AC543A92841 /* SyntaxHighlighter.swift */; };
 		57A627510DD4C87AEC4325AE /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE499408F0C2DE056508085F /* Language.swift */; };
+		5B043AB134D8C2C02EF00FB8 /* marked.js in Resources */ = {isa = PBXBuildFile; fileRef = 1F982EE200E4ED4D19CFB4D0 /* marked.js */; };
 		5B50A22DADEB4109D28186FD /* EditorCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8347D16C3973D1C713484 /* EditorCoreTests.swift */; };
 		60C3365700340A2FE3925041 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63424A4676B6982BC35811FD /* EditorView.swift */; };
 		72C19D00D78DEFFC82F16077 /* CodePadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E3074B4BE0729E93EF1B72 /* CodePadApp.swift */; };
@@ -34,6 +35,7 @@
 		AE9BA4E9ECD392D77DD7BE54 /* WindowCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE61402CF840DBA991D17B73 /* WindowCommands.swift */; };
 		AF919D0FBDAF696006A0A9F9 /* DraftStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC4F2AC616DFCAD01DCBD06 /* DraftStore.swift */; };
 		B82098004D0FE82C3A173D5E /* CodeTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D13D3510E897D1A0726E1A3 /* CodeTextView.swift */; };
+		BB70DA985B533E857DAC4E21 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C988A97AC0715A0672EC707 /* PreviewView.swift */; };
 		CAE758BF28999513C5123FE3 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DAA7178C273EF78F84931EB /* SidebarView.swift */; };
 		CE3D0919666220F9C5026A67 /* TextFileIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D1120843C210F31FFBDBFB /* TextFileIO.swift */; };
 		D56A8729051CB2B13B02C958 /* EditorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A6D5F324F2A9262C3CD38E /* EditorSettings.swift */; };
@@ -88,6 +90,7 @@
 		090C17F90CC4FA3DBB754F0B /* RecentFilesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentFilesStore.swift; sourceTree = "<group>"; };
 		0CF74D7182299CD87F9A10E6 /* EditorDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorDocument.swift; sourceTree = "<group>"; };
 		1326387416A0B9DB2B7D5F82 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1F982EE200E4ED4D19CFB4D0 /* marked.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = marked.js; sourceTree = "<group>"; };
 		201D7642BED32DAB98A60F88 /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
 		2F335423B276E0858ECE7A2A /* SharedInboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInboxTests.swift; sourceTree = "<group>"; };
 		30E3074B4BE0729E93EF1B72 /* CodePadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodePadApp.swift; sourceTree = "<group>"; };
@@ -95,6 +98,7 @@
 		35068DEF58B95B42E5C8878E /* CodePad.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CodePad.entitlements; sourceTree = "<group>"; };
 		358A193CC258308F946E54BF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		397F5A262CA24692DB25615E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3C988A97AC0715A0672EC707 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		3E6F30C656BA660D3F66CA52 /* CodePadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodePadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D13D3510E897D1A0726E1A3 /* CodeTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeTextView.swift; sourceTree = "<group>"; };
 		63424A4676B6982BC35811FD /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
@@ -161,6 +165,7 @@
 				977E9B413076A49239EB6A03 /* Assets.xcassets */,
 				35068DEF58B95B42E5C8878E /* CodePad.entitlements */,
 				1326387416A0B9DB2B7D5F82 /* Info.plist */,
+				1F982EE200E4ED4D19CFB4D0 /* marked.js */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -184,6 +189,7 @@
 				78FDA258A1678FDE3015E677 /* KeyboardAccessoryBar.swift */,
 				F8F8B578392D1B0F56EC00B9 /* LineIndex.swift */,
 				CE3BD0617B3C1B697BCF8C16 /* LineNumberGutterView.swift */,
+				3C988A97AC0715A0672EC707 /* PreviewView.swift */,
 			);
 			path = Editor;
 			sourceTree = "<group>";
@@ -424,6 +430,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4F5670F4904E13690C1A3875 /* Assets.xcassets in Resources */,
+				5B043AB134D8C2C02EF00FB8 /* marked.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,6 +477,7 @@
 				57A627510DD4C87AEC4325AE /* Language.swift in Sources */,
 				3F567DACC914CEF71D6EBE3D /* LineIndex.swift in Sources */,
 				FB9521CEB8D5FA8598DB27B1 /* LineNumberGutterView.swift in Sources */,
+				BB70DA985B533E857DAC4E21 /* PreviewView.swift in Sources */,
 				DDDFC2DA93A6B225093A3C48 /* RecentFilesStore.swift in Sources */,
 				A64FF5F6D7E2C8B81EA2F201 /* SearchEngine.swift in Sources */,
 				21C0E9FE06CB22ADB229E21F /* SettingsView.swift in Sources */,

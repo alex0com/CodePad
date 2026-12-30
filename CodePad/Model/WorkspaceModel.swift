@@ -438,8 +438,17 @@ final class WorkspaceModel {
 
     // MARK: Find / navigation
 
+    func togglePreview() {
+        guard let document = activeDocument, document.canPreview else { return }
+        document.isPreviewing.toggle()
+        if document.isPreviewing {
+            if find.isVisible { find.hide() }
+            activeEditor?.textView.resignFirstResponder()
+        }
+    }
+
     func showFind(replace: Bool) {
-        guard activeEditor != nil else { return }
+        guard activeEditor != nil, activeDocument?.isPreviewing != true else { return }
         find.editor = activeEditor
         find.show(replace: replace)
     }

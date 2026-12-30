@@ -253,10 +253,11 @@ import XCTest
         XCTAssertTrue(editorText.hasPrefix("first line"))
     }
 
-    private var sidebar: XCUIElement { app.otherElements["sidebar"] }
+    private var sidebar: XCUIElement { app.descendants(matching: .any).matching(identifier: "sidebar").firstMatch }
 
+    /// A Files list row, found by the start of its "name, folder" label.
     private func sidebarButton(_ prefix: String) -> XCUIElement {
-        sidebar.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+        sidebar.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
     }
 
     func testFilesPanelShowsOnLaunchAndClosesOnNewFile() {
@@ -265,12 +266,11 @@ import XCTest
         app.launch()
         XCTAssertTrue(sidebar.waitForExistence(timeout: 5))
 
-        sidebar.buttons["New File"].firstMatch.tap()
+        app.buttons["New File"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Untitled-1"].waitForExistence(timeout: 3))
         XCTAssertTrue(sidebar.waitForNonExistence(timeout: 3))
 
-        app.buttons["Show Files"].tap()
-        XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
+        showFiles()
     }
 
     func testUnsavedNewFileSurvivesRelaunch() {
@@ -292,8 +292,7 @@ import XCTest
         // Discarding the changes deletes the draft.
         app.buttons["Close, unsaved changes"].firstMatch.tap()
         app.buttons["Don't Save"].tap()
-        if !sidebar.exists { app.buttons["Show Files"].tap() }
-        XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
+        showFiles()
         XCTAssertFalse(sidebarButton("Untitled-1").exists)
     }
 
@@ -309,8 +308,13 @@ import XCTest
         XCTAssertTrue(editorText.hasPrefix("first line"))
     }
 
+    /// Shows the Files list: the sidebar toggle on iPad, or back from the editor on iPhone.
     private func showFiles() {
-        if !sidebar.exists { app.buttons["Show Files"].tap() }
+        // On iPhone, closing the last file already goes back to the list.
+        if !sidebar.waitForExistence(timeout: 1) {
+            let toggle = app.navigationBars.buttons["Show Sidebar"]
+            if toggle.exists { toggle.tap() } else { app.navigationBars.buttons["BackButton"].tap() }
+        }
         XCTAssertTrue(sidebar.waitForExistence(timeout: 3))
     }
 

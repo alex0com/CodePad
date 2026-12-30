@@ -10,6 +10,8 @@ final class EditorDocument: Identifiable {
     var encoding: TextEncoding
     var lineEnding: LineEnding
     var isDirty = false
+    /// Shows the rendered page instead of the editor (HTML and Markdown only).
+    var isPreviewing = false
 
     /// Cursor state reported to the status bar.
     var cursorLine = 1
@@ -22,6 +24,7 @@ final class EditorDocument: Identifiable {
     var displayName: String { url?.lastPathComponent ?? untitledName ?? "Untitled" }
     var isUntitled: Bool { url == nil }
     var text: String { textStorage.string }
+    var canPreview: Bool { language == .html || language == .markdown }
 
     init(untitledName: String) {
         id = UUID()

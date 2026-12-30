@@ -1,197 +1,174 @@
 import SwiftUI
 
 /// The Files panel: unsaved new files kept from earlier sessions, and recently opened files.
+/// It is the split view's sidebar on iPad and the root list on iPhone.
 struct SidebarView: View {
     let workspace: WorkspaceModel
+    @State private var selection: SidebarItem?
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var drafts: [Draft] { workspace.drafts.drafts }
     private var recentFiles: [RecentFile] { workspace.recentFiles.files }
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-            Divider()
-            if drafts.isEmpty && recentFiles.isEmpty {
-                emptyState
-            } else {
-                list
+        fileList
+            .overlay {
+                if drafts.isEmpty && recentFiles.isEmpty { emptyState }
             }
-        }
-        .background(Color(Theme.sidebarBackground).ignoresSafeArea(edges: .bottom))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("sidebar")
+            .navigationTitle("Files")
+            .toolbar {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Button("Open File…", systemImage: "folder") { workspace.isImporting = true }
+                        .help("Open File (⌘O)")
+                    Button("New File", systemImage: "square.and.pencil") { workspace.newFile() }
+                        .help("New File (⌘N)")
+                }
+            }
+            .onChange(of: selection) { _, item in open(item) }
+            .onChange(of: activeItem, initial: true) { _, item in
+                // iPhone lists don't keep a selection; the open file is the pushed screen.
+                if sizeClass != .compact, selection != item { selection = item }
+            }
+            .onChange(of: workspace.isSidebarVisible) { _, visible in
+                if visible, sizeClass == .compact { selection = nil }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("sidebar")
     }
 
-    private var header: some View {
-        HStack(spacing: 2) {
-            Text("FILES")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-            Spacer()
-            Button("New File", systemImage: "doc.badge.plus") { workspace.newFile() }
-                .help("New File (⌘N)")
-            Button("Open File…", systemImage: "folder") { workspace.isImporting = true }
-                .help("Open File (⌘O)")
-        }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-        .padding(.leading, 14)
-        .padding(.trailing, 6)
-        .frame(height: 36)
-    }
-
-    private var list: some View {
-        List {
+    @ViewBuilder
+    private var fileList: some View {
+        let list = List(selection: $selection) {
             if !drafts.isEmpty {
-                Section {
-                    ForEach(drafts) { draft in
-                        Button { workspace.openDraft(draft) } label: {
-                            SidebarRow(
-                                title: draft.name,
-                                subtitle: draft.preview,
-                                symbol: draft.language.symbolName,
-                                isUnsaved: true
-                            )
-                        }
-                        .listRowBackground(rowBackground(isActive: workspace.activeID == draft.id))
-                        // No full swipe: deleting a draft can't be undone.
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                workspace.discardDraft(draft)
-                            }
-                        }
-                        .contextMenu {
-                            Button("Save…", systemImage: "square.and.arrow.down") { workspace.saveDraft(draft) }
-                            Button("Share…", systemImage: "square.and.arrow.up") { workspace.shareDraft(draft) }
-                            Divider()
-                            Button("Delete", systemImage: "trash", role: .destructive) { workspace.discardDraft(draft) }
-                        }
-                        .help("Unsaved, edited \(draft.modified.formatted(.relative(presentation: .named)))")
-                    }
-                } header: {
-                    SectionHeader(title: "Unsaved")
+                Section("Unsaved") {
+                    ForEach(drafts, content: draftRow)
                 }
             }
             if !recentFiles.isEmpty {
                 Section {
-                    ForEach(recentFiles) { file in
-                        Button { workspace.openRecent(file) } label: {
-                            SidebarRow(
-                                title: file.name,
-                                subtitle: file.location,
-                                symbol: Language.detect(fileName: file.name).symbolName
-                            )
-                        }
-                        .listRowBackground(rowBackground(isActive: isActive(file)))
-                        .swipeActions(edge: .trailing) {
-                            Button("Remove", systemImage: "trash", role: .destructive) {
-                                workspace.recentFiles.remove(file)
-                            }
-                        }
-                        .contextMenu {
-                            if workspace.document(for: file)?.isDirty == true {
-                                Button("Save", systemImage: "square.and.arrow.down") { workspace.saveRecent(file) }
-                            } else {
-                                Button("Save a Copy…", systemImage: "square.and.arrow.down.on.square") { workspace.saveRecent(file) }
-                            }
-                            Button("Share…", systemImage: "square.and.arrow.up") { workspace.shareRecent(file) }
-                            Button("Copy Path", systemImage: "doc.on.doc") { UIPasteboard.general.string = file.path }
-                            Divider()
-                            Button("Remove from Recent", systemImage: "trash", role: .destructive) {
-                                workspace.recentFiles.remove(file)
-                            }
-                        }
-                        .help(file.path)
-                    }
+                    ForEach(recentFiles, content: recentRow)
                 } header: {
-                    SectionHeader(title: "Recent") {
+                    HStack {
+                        Text("Recent")
+                        Spacer()
                         Button("Clear") { workspace.recentFiles.removeAll() }
-                            .font(.system(size: 11))
-                            .buttonStyle(.borderless)
+                            .textCase(nil)
                             .accessibilityLabel("Clear Recent Files")
                     }
                 }
             }
         }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .environment(\.defaultMinListRowHeight, 40)
+        if sizeClass == .compact {
+            list.listStyle(.insetGrouped)
+        } else {
+            list.listStyle(.sidebar)
+        }
+    }
+
+    private func draftRow(_ draft: Draft) -> some View {
+        FileRow(title: draft.name, subtitle: draft.preview, symbol: draft.language.symbolName, isUnsaved: true)
+            .tag(SidebarItem.draft(draft.id))
+            // No full swipe: deleting a draft can't be undone.
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                Button("Delete", systemImage: "trash", role: .destructive) { workspace.discardDraft(draft) }
+            }
+            .contextMenu {
+                Button("Save…", systemImage: "square.and.arrow.down") { workspace.saveDraft(draft) }
+                Button("Share…", systemImage: "square.and.arrow.up") { workspace.shareDraft(draft) }
+                Divider()
+                Button("Delete", systemImage: "trash", role: .destructive) { workspace.discardDraft(draft) }
+            }
+            .help("Unsaved, edited \(draft.modified.formatted(.relative(presentation: .named)))")
+    }
+
+    private func recentRow(_ file: RecentFile) -> some View {
+        FileRow(title: file.name, subtitle: file.location, symbol: Language.detect(fileName: file.name).symbolName)
+            .tag(SidebarItem.recent(file.id))
+            .swipeActions(edge: .trailing) {
+                Button("Remove", systemImage: "trash", role: .destructive) { workspace.recentFiles.remove(file) }
+            }
+            .contextMenu {
+                if workspace.document(for: file)?.isDirty == true {
+                    Button("Save", systemImage: "square.and.arrow.down") { workspace.saveRecent(file) }
+                } else {
+                    Button("Save a Copy…", systemImage: "square.and.arrow.down.on.square") { workspace.saveRecent(file) }
+                }
+                Button("Share…", systemImage: "square.and.arrow.up") { workspace.shareRecent(file) }
+                Button("Copy Path", systemImage: "doc.on.doc") { UIPasteboard.general.string = file.path }
+                Divider()
+                Button("Remove from Recent", systemImage: "trash", role: .destructive) { workspace.recentFiles.remove(file) }
+            }
+            .help(file.path)
     }
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        ContentUnavailableView {
+            Label("No Files", systemImage: "doc.on.doc")
+        } description: {
             Text("New files you haven't saved and files you open will appear here.")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-            Button("New File", systemImage: "doc.badge.plus") { workspace.newFile() }
-            Button("Open File…", systemImage: "doc") { workspace.isImporting = true }
-            Spacer()
+        } actions: {
+            // On iPad the empty editor beside the list already offers these.
+            if sizeClass == .compact {
+                Button("New File") { workspace.newFile() }
+                    .buttonStyle(.borderedProminent)
+                Button("Open File…") { workspace.isImporting = true }
+            }
         }
-        .font(.system(size: 14))
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func isActive(_ file: RecentFile) -> Bool {
-        workspace.activeDocument.map { workspace.document(for: file) === $0 } ?? false
+    /// The row matching the active editor tab, if it's listed.
+    private var activeItem: SidebarItem? {
+        guard let document = workspace.activeDocument else { return nil }
+        if drafts.contains(where: { $0.id == document.id }) { return .draft(document.id) }
+        return recentFiles.first { workspace.document(for: $0) === document }.map { .recent($0.id) }
     }
 
-    private func rowBackground(isActive: Bool) -> some View {
-        isActive ? Color.accentColor.opacity(0.18) : Color.clear
+    private func open(_ item: SidebarItem?) {
+        guard let item, item != activeItem || sizeClass == .compact else { return }
+        switch item {
+        case .draft(let id):
+            guard let draft = drafts.first(where: { $0.id == id }) else { return }
+            workspace.openDraft(draft)
+        case .recent(let path):
+            guard let file = recentFiles.first(where: { $0.id == path }) else { return }
+            workspace.openRecent(file)
+        }
+        if sizeClass == .compact, workspace.activeDocument != nil { workspace.isSidebarVisible = false }
     }
 }
 
-private struct SidebarRow: View {
+private enum SidebarItem: Hashable {
+    case draft(Draft.ID)
+    case recent(RecentFile.ID)
+}
+
+private struct FileRow: View {
     let title: String
     let subtitle: String
     let symbol: String
     var isUnsaved = false
 
     var body: some View {
-        HStack(spacing: 10) {
+        Label {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .lineLimit(1)
+                Spacer(minLength: 0)
+                if isUnsaved {
+                    Image(systemName: "circle.fill")
+                        .font(.system(size: 8))
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("unsaved")
+                }
+            }
+        } icon: {
             Image(systemName: symbol)
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-                .frame(width: 18)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.system(size: 13))
-                    .foregroundStyle(.primary)
-                    .italic(isUnsaved)
-                Text(subtitle)
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
-            }
-            .lineLimit(1)
-            Spacer(minLength: 0)
-            if isUnsaved {
-                Circle()
-                    .fill(.secondary)
-                    .frame(width: 7, height: 7)
-                    .accessibilityLabel("unsaved")
-            }
         }
-        .contentShape(Rectangle())
-    }
-}
-
-private struct SectionHeader<Accessory: View>: View {
-    let title: String
-    @ViewBuilder var accessory: Accessory
-
-    var body: some View {
-        HStack {
-            Text(title.uppercased())
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-            Spacer()
-            accessory
-        }
-    }
-}
-
-extension SectionHeader where Accessory == EmptyView {
-    init(title: String) {
-        self.init(title: title) { EmptyView() }
+        .accessibilityElement(children: .combine)
     }
 }

@@ -70,6 +70,9 @@ struct AppCommands: Commands {
             Button("Toggle Files Panel") { workspace?.isSidebarVisible.toggle() }
                 .keyboardShortcut("b")
                 .disabled(workspace == nil)
+            Button("Toggle Preview") { workspace?.togglePreview() }
+                .keyboardShortcut("v", modifiers: [.command, .shift])
+                .disabled(workspace?.activeDocument?.canPreview != true)
             Divider()
             Button("Zoom In") { EditorSettings.shared.zoomIn() }
                 .keyboardShortcut("=")
