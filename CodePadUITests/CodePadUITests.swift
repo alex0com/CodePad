@@ -202,6 +202,25 @@ import XCTest
         XCTAssertEqual(editorText, swiftSource)
     }
 
+    /// Regression: switching tabs while the on-screen keyboard was up hung the app in a SwiftUI
+    /// update cycle on iOS 27. Only meaningful with the software keyboard, so skipped otherwise.
+    func testSwitchingTabsWithKeyboardUp() throws {
+        XCTAssertTrue(app.navigationBars["main.swift"].waitForExistence(timeout: 5))
+        focusEditor()
+        guard app.keyboards.firstMatch.waitForExistence(timeout: 3) else {
+            throw XCTSkip("Needs the software keyboard (Simulator ▸ I/O ▸ Keyboard ▸ Connect Hardware Keyboard off)")
+        }
+        // Newer iOS versions label tabs "name, Close".
+        func tab(_ name: String) -> XCUIElement {
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+        }
+        tab("notes.txt").tap()
+        XCTAssertTrue(app.navigationBars["notes.txt"].waitForExistence(timeout: 3))
+        tab("main.swift").tap()
+        XCTAssertTrue(app.navigationBars["main.swift"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "the keyboard should stay up across tab switches")
+    }
+
     func testClosingDirtyTabAsks() {
         focusEditor()
         editor.typeText("x")

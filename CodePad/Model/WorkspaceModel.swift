@@ -100,11 +100,8 @@ final class WorkspaceModel {
     }
 
     private func activeDidChange(from oldID: EditorDocument.ID?) {
-        let wasEditing = oldID.flatMap { editors[$0] }?.textView.isFirstResponder ?? false
+        // `EditorContainerViewController` moves the keyboard to the new tab if the old one had it.
         find.editor = activeEditor
-        if wasEditing {
-            DispatchQueue.main.async { [weak self] in self?.activeEditor?.textView.becomeFirstResponder() }
-        }
     }
 
     func applySettings() {
