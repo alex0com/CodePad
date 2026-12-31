@@ -1,5 +1,7 @@
 # CodePad
 
+**[Join the TestFlight beta](https://testflight.apple.com/join/nduTwqJP)**
+
 A lightweight, native code editor for iPad and iPhone, inspired by VS Code.
 
 CodePad focuses on the essentials of editing code on iOS: fast syntax highlighting, VS Code-style

@@ -44,6 +44,7 @@
 		DE857E3F9DE5843342B1DD20 /* FindModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECF6BD4E956ED675F2C0576 /* FindModel.swift */; };
 		E4BB4D4C1DD3952F2EA56B70 /* CodePadShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A95BC72A1545815168C4C66A /* CodePadShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E608317E916D27404A09B182 /* EditorDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF74D7182299CD87F9A10E6 /* EditorDocument.swift */; };
+		EC6AF0E46E881F5DF247C1C4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 405E4062B45B450D79C6EC51 /* PrivacyInfo.xcprivacy */; };
 		F6B626FA5591B08C86CF5AA3 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3FC36949A834C3B08ADDE5 /* AppCommands.swift */; };
 		FB9521CEB8D5FA8598DB27B1 /* LineNumberGutterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3BD0617B3C1B697BCF8C16 /* LineNumberGutterView.swift */; };
 /* End PBXBuildFile section */
@@ -100,6 +101,7 @@
 		397F5A262CA24692DB25615E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		3C988A97AC0715A0672EC707 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		3E6F30C656BA660D3F66CA52 /* CodePadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodePadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		405E4062B45B450D79C6EC51 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4D13D3510E897D1A0726E1A3 /* CodeTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeTextView.swift; sourceTree = "<group>"; };
 		63424A4676B6982BC35811FD /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
 		677E5CA7F216D2912AC03666 /* SearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEngine.swift; sourceTree = "<group>"; };
@@ -166,6 +168,7 @@
 				35068DEF58B95B42E5C8878E /* CodePad.entitlements */,
 				1326387416A0B9DB2B7D5F82 /* Info.plist */,
 				1F982EE200E4ED4D19CFB4D0 /* marked.js */,
+				405E4062B45B450D79C6EC51 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -430,6 +433,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4F5670F4904E13690C1A3875 /* Assets.xcassets in Resources */,
+				EC6AF0E46E881F5DF247C1C4 /* PrivacyInfo.xcprivacy in Resources */,
 				5B043AB134D8C2C02EF00FB8 /* marked.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
