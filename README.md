@@ -41,11 +41,21 @@ written in Swift with SwiftUI and UIKit (TextKit) and has no third-party depende
   - Swipe a draft to delete it, or a recent file to remove it from the list; long-press for Save, Share and Delete
 - **Share to CodePad**: choose CodePad in another app's share sheet to open shared text or text files as new
   unsaved tabs. The share extension passes them to the app through an App Group container
+- **Preview**: render HTML and Markdown tabs, unsaved edits included. Markdown uses a bundled copy of
+  marked, so the preview works offline, and links open in Safari
 - **Status bar**: cursor position, indentation, encoding, line endings and language mode
 - **Go to Line**, light/dark/system theme, adjustable font size and tab size
 - **Keyboard**: shortcuts for every command on iPad, a shortcuts bar (with pointer tooltips) above
   the iPad keyboard, and a scrolling key row with Tab, arrows and code symbols on iPhone
 - Handles large files: highlighting runs in the background, and multi-megabyte files stay responsive
+
+<p align="center">
+  <img src="docs/screenshots/ipad-preview-html.png" alt="CodePad on iPad in light mode previewing an HTML page for a coffee roaster" width="36%">
+  &nbsp;
+  <img src="docs/screenshots/ipad-preview-markdown.png" alt="CodePad on iPad in dark mode previewing a Markdown README with a code block, a table and a task list" width="36%">
+  &nbsp;
+  <img src="docs/screenshots/iphone-preview-markdown.png" alt="CodePad on iPhone in dark mode previewing a Markdown README" width="22%">
+</p>
 
 ### Keyboard shortcuts
 
@@ -57,6 +67,7 @@ written in Swift with SwiftUI and UIKit (TextKit) and has no third-party depende
 | Find / Replace | ⌘F / ⌥⌘F |
 | Find Next / Previous | ⌘G / ⇧⌘G (or Return / ⇧Return in the find field) |
 | Go to Line | ⌃G |
+| Toggle Preview | ⇧⌘V |
 | Next / Previous Editor | ⇧⌘] / ⇧⌘[ |
 | Indent / Outdent | Tab / ⇧Tab, or ⌘] / ⌘[ |
 | Zoom In / Out / Reset | ⌘= / ⌘- / ⌘0 |
